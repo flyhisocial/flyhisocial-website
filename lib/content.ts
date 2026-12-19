@@ -297,6 +297,7 @@ export const saasProducts: Product[] = [
   { name: "Event Desk", status: "Live", body: "Event registration, QR passes, venue check-in, badge printing and meal claims.", url: "https://events.flyhisocial.com" },
   { name: "FaceFind", status: "Live", body: "Guests take one selfie and find every event photo they're in, from an album a studio scans once.", url: "https://facefind.flyhisocial.com" },
   { name: "FlyHi Sports Live", status: "Live", body: "Live scoring and stream graphics for cricket, football, kabaddi, rugby and more: players register with a photo, every play is scored from a phone, and OBS shows the graphics.", url: "https://sports.flyhisocial.com" },
+  { name: "FlyHi Live Q&A", status: "Live", body: "Conference audiences scan a QR on the LED wall to ask the speaker questions, and halls can run live QR quizzes. Used at OESCON 2026.", url: "https://qa.flyhisocial.com" },
   { name: "NexusFlow Marketing OS", status: "Built", body: "Plan, publish and track social media across Instagram, Facebook, X and YouTube from one screen." },
 ];
 
