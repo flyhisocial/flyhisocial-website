@@ -167,7 +167,7 @@ document.getElementById('save').addEventListener('click', function () {
 <script>
 {
   var q = new URLSearchParams(location.search).get('s');
-  var ok = ['qr','card','invoice','instagram','stream'];
+  var ok = ['qr','card','invoice','instagram','stream','nfc'];
   var src = ok.indexOf(q) > -1 ? q : (/instagram/i.test(document.referrer) ? 'instagram' : (document.referrer ? 'other' : 'direct'));
   var send = function (link) {
     var data = JSON.stringify({ link: link, source: src });
