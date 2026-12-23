@@ -30,6 +30,15 @@ const securityHeaders = [
   { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
 ];
 
+// Security tripwires: a bait .env and the fake admin API it points at. Both are proxied to the
+// shared FlyHi canary endpoint, which serves the bait and emails the owner when the fake keys are used.
+// Nothing links to these. Do not remove; the keys in the bait are fake on purpose.
+const CANARY = "https://facefind.flyhisocial.com/api/canary";
+const canaryRewrites = [
+  ...["/.env", "/.env.local", "/.env.production", "/.env.backup", "/.env.bak"].map((source) => ({ source, destination: `${CANARY}?bait=env&site=web` })),
+  { source: "/api/internal/:p*", destination: `${CANARY}?bait=api&site=web&p=:p*` },
+];
+
 const nextConfig: NextConfig = {
   poweredByHeader: false,            // don't advertise the framework
   productionBrowserSourceMaps: false, // don't ship source maps to visitors
@@ -53,7 +62,11 @@ const nextConfig: NextConfig = {
   },
   // Link-in-bio page (Instagram bio, invoice QR code). Static file in /public, served at /links.
   async rewrites() {
-    return [{ source: "/links", destination: "/links.html" }];
+    return {
+      beforeFiles: canaryRewrites,
+      afterFiles: [{ source: "/links", destination: "/links.html" }],
+      fallback: [],
+    };
   },
   async headers() {
     if (!isProd) return []; // dev tooling needs eval; production gets the full set
