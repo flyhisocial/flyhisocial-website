@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>FlyHi Social | Leads</title>
+<meta name="theme-color" content="#000000">
+<link rel="preload" href="/fonts/Archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/icon.svg">
+<style>
+  @font-face { font-family:"Archivo"; src:url("/fonts/Archivo.woff2") format("woff2"); font-weight:100 900; font-display:swap; }
+  :root { --ink:#000; --red:#EC3013; --line:#242424; --muted:#9a9a9a; --card:#0e0e0e; }
+  * { box-sizing:border-box; margin:0; padding:0; min-width:0; }
+  html,body { background:var(--ink); color:#fff; font-family:'Archivo',system-ui,sans-serif; -webkit-font-smoothing:antialiased; }
+  body { min-height:100vh; padding:20px 16px 60px; }
+  main { max-width:560px; margin:0 auto; }
+  button, input, select, textarea { font:inherit; color:inherit; }
+  .top { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:18px; }
+  .brand { display:flex; align-items:center; gap:10px; font-weight:900; font-size:18px; }
+  .brand svg { width:28px; height:28px; }
+  .ghost { background:none; border:1px solid #3a3a3a; border-radius:8px; height:36px; padding:0 12px; font-size:13px; font-weight:600; cursor:pointer; }
+  h1 { font-size:26px; font-weight:900; line-height:1.1; }
+  .sub { color:var(--muted); font-size:14px; margin-top:4px; }
+  /* PIN */
+  .pin { margin-top:16vh; text-align:center; }
+  .pin input { width:220px; height:56px; margin-top:22px; background:#0e0e0e; border:1px solid #333; border-radius:12px; text-align:center; font-size:26px; letter-spacing:.4em; font-weight:700; }
+  .pin input:focus { outline:2px solid var(--red); border-color:transparent; }
+  .pin button { display:block; width:220px; height:50px; margin:12px auto 0; border:0; border-radius:12px; background:var(--red); color:#fff; font-weight:700; font-size:16px; cursor:pointer; }
+  .err { color:#ff8a7a; font-size:14px; min-height:20px; margin-top:12px; }
+  /* stats + filters */
+  .stats { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; margin:16px 0 14px; }
+  .stat { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:10px 8px; text-align:left; cursor:pointer; }
+  .stat b { display:block; font-size:22px; font-weight:900; }
+  .stat span { color:var(--muted); font-size:12px; }
+  .stat.on { border-color:var(--red); }
+  .bar { display:flex; gap:8px; margin-bottom:14px; }
+  .bar input { flex:1; height:44px; background:var(--card); border:1px solid var(--line); border-radius:10px; padding:0 12px; font-size:16px; }
+  .scan { height:44px; padding:0 14px; border:0; border-radius:10px; background:var(--red); color:#fff; font-weight:700; cursor:pointer; white-space:nowrap; }
+  /* lead card */
+  .lead { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px; margin-bottom:10px; }
+  .lh { display:flex; justify-content:space-between; gap:10px; }
+  .ln { font-weight:800; font-size:17px; }
+  .lc { color:#cfcfcf; font-size:14px; margin-top:2px; }
+  .lt { color:var(--muted); font-size:12px; white-space:nowrap; }
+  .tag { display:inline-block; font-size:11px; color:#d6d6d6; background:#1d1d1d; border-radius:5px; padding:3px 7px; margin:8px 6px 0 0; }
+  .note { color:#bdbdbd; font-size:13px; line-height:1.5; margin-top:8px; white-space:pre-wrap; overflow-wrap:anywhere; }
+  .acts { display:flex; gap:8px; margin-top:12px; flex-wrap:wrap; }
+  .acts a { height:38px; padding:0 14px; border-radius:8px; display:inline-flex; align-items:center; font-weight:700; font-size:14px; text-decoration:none; }
+  .a1 { background:#fff; color:#000; } .a2 { background:#1f8f4e; color:#fff; } .a3 { border:1px solid #3a3a3a; color:#fff; }
+  .row2 { display:flex; gap:8px; margin-top:10px; }
+  .row2 select { height:40px; background:#000; border:1px solid #333; border-radius:8px; padding:0 8px; font-size:15px; }
+  .row2 input { flex:1; height:40px; background:#000; border:1px solid #333; border-radius:8px; padding:0 10px; font-size:15px; }
+  .saved { color:#7ad19a; font-size:12px; margin-top:6px; min-height:14px; }
+  .empty { color:var(--muted); text-align:center; padding:40px 10px; font-size:15px; line-height:1.5; }
+  /* scanner sheet */
+  .sheet { position:fixed; inset:0; background:rgba(0,0,0,.86); display:none; align-items:flex-end; justify-content:center; z-index:10; }
+  .sheet.on { display:flex; }
+  .panel { background:#111; width:100%; max-width:560px; max-height:92vh; overflow:auto; border-radius:16px 16px 0 0; padding:18px 16px 26px; }
+  .panel h2 { font-size:20px; font-weight:900; }
+  .panel .sub { margin-bottom:12px; }
+  .pick { display:flex; gap:8px; margin:10px 0; }
+  .pick label { flex:1; height:48px; border-radius:10px; display:flex; align-items:center; justify-content:center; font-weight:700; cursor:pointer; }
+  .pick .p1 { background:var(--red); } .pick .p2 { border:1px solid #3a3a3a; }
+  .pick input { display:none; }
+  .prev { width:100%; border-radius:10px; margin:6px 0; display:none; }
+  .prog { height:6px; background:#222; border-radius:3px; overflow:hidden; margin:8px 0; display:none; }
+  .prog i { display:block; height:100%; width:0; background:var(--red); transition:width .2s; }
+  .f label { display:block; font-size:12px; color:var(--muted); margin:10px 0 5px; }
+  .f input, .f textarea { width:100%; background:#000; border:1px solid #333; border-radius:8px; padding:11px 12px; font-size:16px; }
+  .f textarea { min-height:80px; resize:vertical; }
+  .f .go { width:100%; height:50px; margin-top:14px; border:0; border-radius:10px; background:var(--red); color:#fff; font-weight:700; font-size:16px; cursor:pointer; }
+  .f .go[disabled] { opacity:.6; }
+  .close { float:right; }
+  [hidden] { display:none !important; }
+  @media (max-width:380px){ .stats { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <div class="brand">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="0" y="22" width="10" height="10" fill="#fff"/><rect x="11" y="22" width="10" height="10" fill="#fff"/><rect x="11" y="11" width="10" height="10" fill="#fff"/><rect x="22" y="11" width="10" height="10" fill="#fff"/><rect x="22" y="0" width="10" height="10" fill="#EC3013"/></svg>
+      Leads
+    </div>
+    <div>
+      <button class="ghost" id="csv" hidden>Export</button>
+      <button class="ghost" id="out" hidden>Lock</button>
+    </div>
+  </div>
+
+  <section class="pin" id="pinView">
+    <h1>Your card leads</h1>
+    <p class="sub">Enter your 6-digit PIN</p>
+    <form id="pinForm">
+      <input id="pin" inputmode="numeric" autocomplete="one-time-code" maxlength="12" aria-label="PIN" autofocus>
+      <button type="submit">Open</button>
+    </form>
+    <p class="err" id="pinErr" role="alert"></p>
+  </section>
+
+  <section id="app" hidden>
+    <h1 id="headline">Leads</h1>
+    <p class="sub" id="subline"></p>
+    <div class="stats" id="stats"></div>
+    <div class="bar">
+      <input id="q" type="search" placeholder="Search name, number, company" aria-label="Search">
+      <button class="scan" id="openScan">Scan a card</button>
+    </div>
+    <div id="list"></div>
+  </section>
+</main>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="scanTitle">
+  <div class="panel">
+    <button class="ghost close" id="closeScan">Close</button>
+    <h2 id="scanTitle">Scan a visiting card</h2>
+    <p class="sub">Take a photo of the card. The text is read on this phone, then you check it and save.</p>
+    <div class="pick">
+      <label class="p1">Take photo<input id="cam" type="file" accept="image/*" capture="environment"></label>
+      <label class="p2">From gallery<input id="gal" type="file" accept="image/*"></label>
+    </div>
+    <img class="prev" id="prev" alt="Card photo">
+    <div class="prog" id="prog"><i id="progBar"></i></div>
+    <p class="sub" id="scanMsg" role="status"></p>
+    <form class="f" id="scanForm">
+      <label for="sName">Name</label><input id="sName" required maxlength="80">
+      <label for="sContact">Phone or email</label><input id="sContact" required maxlength="120">
+      <label for="sCompany">Company</label><input id="sCompany" maxlength="100">
+      <label for="sNote">Notes (all text from the card is kept here)</label><textarea id="sNote" maxlength="500"></textarea>
+      <button class="go" type="submit" id="sSave">Save lead</button>
+    </form>
+  </div>
+</div>
+
+<script src="/vendor/tesseract/tesseract.min.js" defer></script>
+<script>
+{
+  var PIN = '';
+  try { PIN = sessionStorage.getItem('flyhi_pin') || ''; } catch (e) {}
+  var leads = [], filter = 'all';
+  var $ = function (id) { return document.getElementById(id); };
+  var STATUS = { new: 'New', called: 'Called', customer: 'Customer', not_interested: 'Not interested' };
+  var CARD = { santosh: "Santosh's card", aditya: "Aditya's card", company: 'Links page' };
+  var SRC = { card: 'QR on card', card_aditya: 'QR on card', nfc: 'NFC tap', nfc_aditya: 'NFC tap', qr: 'QR code', instagram: 'Instagram', invoice: 'Invoice', stream: 'Live stream', scanned: 'Scanned paper card', direct: 'Direct', other: 'Other' };
+
+  function api(body) {
+    body.pin = PIN;
+    return fetch('/api/leads', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw j.error || 'error'; return j.data; }); });
+  }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function ago(t) {
+    var s = (Date.now() - new Date(t)) / 1000;
+    if (s < 3600) return Math.max(1, Math.round(s / 60)) + ' min ago';
+    if (s < 86400) return Math.round(s / 3600) + ' h ago';
+    if (s < 86400 * 7) return Math.round(s / 86400) + ' d ago';
+    return new Date(t).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
+  }
+  function digits(c) { var d = String(c).replace(/[^0-9]/g, ''); if (d.length === 10) d = '91' + d; return d; }
+  function isMail(c) { return /@/.test(c); }
+
+  function open() {
+    $('pinErr').textContent = '';
+    api({ action: 'list' }).then(function (rows) {
+      leads = rows || [];
+      try { sessionStorage.setItem('flyhi_pin', PIN); } catch (e) {}
+      $('pinView').hidden = true; $('app').hidden = false; $('out').hidden = false; $('csv').hidden = false;
+      render();
+    }).catch(function (e) {
+      try { sessionStorage.removeItem('flyhi_pin'); } catch (x) {}
+      $('pinView').hidden = false; $('app').hidden = true;
+      $('pinErr').textContent = e === 'locked' ? 'Too many wrong tries. Wait 15 minutes and try again.' : e === 'bad_pin' ? 'That PIN is not right.' : 'Could not load. Check your internet and try again.';
+    });
+  }
+
+  function render() {
+    var n = { all: leads.length, new: 0, called: 0, customer: 0 };
+    leads.forEach(function (l) { if (n[l.status] != null) n[l.status]++; });
+    $('headline').textContent = leads.length + (leads.length === 1 ? ' lead' : ' leads');
+    var week = leads.filter(function (l) { return Date.now() - new Date(l.created_at) < 7 * 864e5; }).length;
+    $('subline').textContent = week + ' new this week';
+    $('stats').innerHTML = [['all', 'All'], ['new', 'New'], ['called', 'Called'], ['customer', 'Customers']].map(function (s) {
+      return '<button class="stat' + (filter === s[0] ? ' on' : '') + '" data-f="' + s[0] + '"><b>' + n[s[0]] + '</b><span>' + s[1] + '</span></button>';
+    }).join('');
+    var q = $('q').value.trim().toLowerCase();
+    var rows = leads.filter(function (l) {
+      if (filter !== 'all' && l.status !== filter) return false;
+      return !q || [l.name, l.contact, l.company, l.note].join(' ').toLowerCase().indexOf(q) > -1;
+    });
+    if (!rows.length) { $('list').innerHTML = '<p class="empty">' + (leads.length ? 'No leads match.' : 'No leads yet. When someone taps or scans your card and shares their details, they show up here.') + '</p>'; return; }
+    $('list').innerHTML = rows.map(function (l) {
+      var c = l.contact, acts = '';
+      if (isMail(c)) acts = '<a class="a1" href="mailto:' + esc(c) + '">Email</a>';
+      else acts = '<a class="a1" href="tel:+' + digits(c) + '">Call</a><a class="a2" target="_blank" rel="noopener" href="https://wa.me/' + digits(c) + '?text=' + encodeURIComponent('Hi ' + l.name.split(' ')[0] + ', this is FlyHi Social. Thanks for sharing your details.') + '">WhatsApp</a>';
+      var src = l.source === 'scanned' ? SRC.scanned : (CARD[l.card] || '') + (SRC[l.source] && l.source !== 'direct' ? ' · ' + SRC[l.source] : '');
+      return '<article class="lead" data-id="' + l.id + '">' +
+        '<div class="lh"><div><div class="ln">' + esc(l.name) + '</div><div class="lc">' + esc(c) + (l.company ? ' · ' + esc(l.company) : '') + '</div></div><div class="lt">' + ago(l.created_at) + '</div></div>' +
+        '<span class="tag">' + esc(src) + '</span>' +
+        (l.note ? '<p class="note">' + esc(l.note) + '</p>' : '') +
+        '<div class="acts">' + acts + '</div>' +
+        '<div class="row2"><select aria-label="Status">' + Object.keys(STATUS).map(function (k) { return '<option value="' + k + '"' + (l.status === k ? ' selected' : '') + '>' + STATUS[k] + '</option>'; }).join('') + '</select>' +
+        '<input placeholder="Your remark" maxlength="500" value="' + esc(l.remark || '') + '" aria-label="Remark"></div><p class="saved"></p></article>';
+    }).join('');
+  }
+
+  function save(card) {
+    var id = Number(card.dataset.id), l = leads.find(function (x) { return x.id === id; });
+    var st = card.querySelector('select').value, rm = card.querySelector('input').value, msg = card.querySelector('.saved');
+    msg.textContent = 'Saving...';
+    api({ action: 'update', id: id, status: st, remark: rm }).then(function () { l.status = st; l.remark = rm; render(); })
+      .catch(function () { msg.textContent = 'Not saved. Try again.'; });
+  }
+
+  $('pinForm').addEventListener('submit', function (e) { e.preventDefault(); PIN = $('pin').value.trim(); if (PIN) open(); });
+  $('out').addEventListener('click', function () { PIN = ''; try { sessionStorage.removeItem('flyhi_pin'); } catch (e) {} location.reload(); });
+  $('stats').addEventListener('click', function (e) { var b = e.target.closest('[data-f]'); if (b) { filter = b.dataset.f; render(); } });
+  $('q').addEventListener('input', render);
+  $('list').addEventListener('change', function (e) { if (e.target.matches('select')) save(e.target.closest('.lead')); });
+  $('list').addEventListener('blur', function (e) { if (e.target.matches('input')) { var l = leads.find(function (x) { return x.id === Number(e.target.closest('.lead').dataset.id); }); if (l && (l.remark || '') !== e.target.value) save(e.target.closest('.lead')); } }, true);
+  $('csv').addEventListener('click', function () {
+    var head = ['Date', 'Name', 'Contact', 'Company', 'Card', 'Source', 'Status', 'Remark', 'Note'];
+    var q = function (v) { return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; };
+    var lines = [head.join(',')].concat(leads.map(function (l) { return [new Date(l.created_at).toLocaleString('en-IN'), l.name, l.contact, l.company, CARD[l.card] || l.card, SRC[l.source] || l.source, STATUS[l.status], l.remark, l.note].map(q).join(','); }));
+    var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + lines.join('\r\n')], { type: 'text/csv' }));
+    a.download = 'flyhi-leads.csv'; document.body.appendChild(a); a.click(); a.remove();
+  });
+
+  /* ---------- paper card scanner ---------- */
+  var COMPANY = /(pvt|private|ltd|limited|llp|inc|corp|company|co\.|solutions|services|technologies|technology|tech|studio|studios|group|enterprises|industries|hospital|clinic|consultants?|associates|agency|media|events?|traders|infra|foundation|institute|university|college|school|bank|digital|systems|labs?)\b/i;
+  var TITLE = /(manager|director|founder|ceo|cto|coo|head|executive|engineer|officer|consultant|proprietor|partner|president|secretary|doctor|dr\.|lead|designer|developer|sales|marketing|owner)/i;
+  function parse(text) {
+    var lines = text.split(/\n+/).map(function (s) { return s.replace(/[|_~`^*]+/g, ' ').replace(/\s+/g, ' ').trim(); }).filter(function (s) { return s.length > 1; });
+    var all = lines.join('\n'), r = { name: '', contact: '', company: '', note: '' };
+    var email = (all.match(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/) || [])[0] || '';
+    var phones = [], m, re = /(\+?\s?91[\s-]?)?(?:\(?0?\)?\s?)?([6-9](?:[\s-]?\d){9})/g;
+    while ((m = re.exec(all.replace(/([0-9])[oO]|[oO]([0-9])/g, function (_, a, b) { return a ? a + '0' : '0' + b; })))) phones.push('+91 ' + m[2].replace(/\D/g, '').replace(/^(\d{5})(\d{5})$/, '$1 $2'));
+    r.contact = phones[0] || email;
+    var company = lines.find(function (s) { return COMPANY.test(s) && !/@|www\.|\d{5}/.test(s); });
+    r.company = company || '';
+    var name = lines.find(function (s) {
+      if (s === company || /@|www|\.com|\d/.test(s) || TITLE.test(s)) return false;
+      var w = s.split(' ').filter(Boolean);
+      return w.length >= 2 && w.length <= 4 && w.every(function (x) { return /^[A-Za-z.'-]+$/.test(x); });
+    });
+    r.name = name ? name.replace(/\b([A-Za-z])([A-Za-z']*)/g, function (_, a, b) { return a.toUpperCase() + b.toLowerCase(); }) : '';
+    var extra = [];
+    if (phones.length > 1) extra.push('Other numbers: ' + phones.slice(1).join(', '));
+    if (email && r.contact !== email) extra.push('Email: ' + email);
+    var title = lines.find(function (s) { return TITLE.test(s) && s.length < 50; });
+    if (title) extra.push('Title: ' + title);
+    extra.push('Card text: ' + lines.join(' / '));
+    r.note = extra.join('\n').slice(0, 500);
+    return r;
+  }
+  var worker = null;
+  function getWorker() {
+    if (worker) return Promise.resolve(worker);
+    return Tesseract.createWorker('eng', 1, {
+      workerPath: '/vendor/tesseract/worker.min.js', corePath: '/vendor/tesseract/core', langPath: '/vendor/tesseract/lang',
+      workerBlobURL: false, gzip: true,
+      errorHandler: function () { $('prog').style.display = 'none'; $('scanMsg').textContent = 'Could not read this photo. Type the details below.'; },
+      logger: function (m) { if (m.status === 'recognizing text') { $('progBar').style.width = Math.round(m.progress * 100) + '%'; } }
+    }).then(function (w) { worker = w; return w; });
+  }
+  function shrink(file) {
+    return new Promise(function (res, rej) {
+      var img = new Image(); img.onload = function () {
+        var s = Math.min(1, 1800 / Math.max(img.width, img.height)), c = document.createElement('canvas');
+        c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+        var x = c.getContext('2d'); x.filter = 'grayscale(1) contrast(1.35)'; x.drawImage(img, 0, 0, c.width, c.height);
+        res(c);
+      }; img.onerror = rej; img.src = URL.createObjectURL(file);
+    });
+  }
+  function scan(file) {
+    if (!file) return;
+    $('prev').src = URL.createObjectURL(file); $('prev').style.display = 'block';
+    $('prog').style.display = 'block'; $('progBar').style.width = '3%';
+    $('scanMsg').textContent = 'Reading the card... (the first scan takes a little longer)';
+    var timeout = new Promise(function (_, rej) { setTimeout(function () { rej('timeout'); }, 120000); });
+    Promise.race([Promise.all([shrink(file), getWorker()]).then(function (a) { return a[1].recognize(a[0]); }), timeout])
+      .then(function (out) {
+        var r = parse(out.data.text || '');
+        $('sName').value = r.name; $('sContact').value = r.contact; $('sCompany').value = r.company; $('sNote').value = r.note;
+        $('prog').style.display = 'none';
+        $('scanMsg').textContent = r.name && r.contact ? 'Check the details, then save.' : 'Some details were not clear. Fill in what is missing, then save.';
+        (r.name ? $('sContact') : $('sName')).focus();
+      })
+      .catch(function () { $('prog').style.display = 'none'; $('scanMsg').textContent = 'Could not read this photo. Try again in better light, or type the details below.'; });
+  }
+  $('cam').addEventListener('change', function () { scan(this.files[0]); this.value = ''; });
+  $('gal').addEventListener('change', function () { scan(this.files[0]); this.value = ''; });
+  $('openScan').addEventListener('click', function () {
+    $('scanForm').reset(); $('prev').style.display = 'none'; $('scanMsg').textContent = ''; $('prog').style.display = 'none';
+    $('sheet').classList.add('on');
+  });
+  $('closeScan').addEventListener('click', function () { $('sheet').classList.remove('on'); });
+  $('scanForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = $('sName').value.trim(), contact = $('sContact').value.trim();
+    if (name.length < 2) { $('scanMsg').textContent = 'Please add the name.'; $('sName').focus(); return; }
+    if (contact.length < 5) { $('scanMsg').textContent = 'Please add a phone number or email.'; $('sContact').focus(); return; }
+    $('sSave').disabled = true; $('sSave').textContent = 'Saving...';
+    api({ action: 'add', name: name, contact: contact, company: $('sCompany').value, note: $('sNote').value })
+      .then(function () { $('sheet').classList.remove('on'); return api({ action: 'list' }); })
+      .then(function (rows) { leads = rows || []; filter = 'all'; render(); })
+      .catch(function () { $('scanMsg').textContent = 'Not saved. Check your internet and try again.'; })
+      .then(function () { $('sSave').disabled = false; $('sSave').textContent = 'Save lead'; });
+  });
+
+  if (PIN) open();
+}
+</script>
+</body>
+</html>

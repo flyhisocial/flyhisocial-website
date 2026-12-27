@@ -64,7 +64,7 @@ const nextConfig: NextConfig = {
   async rewrites() {
     return {
       beforeFiles: canaryRewrites,
-      afterFiles: [{ source: "/links", destination: "/links.html" }],
+      afterFiles: [{ source: "/links", destination: "/links.html" }, { source: "/leads", destination: "/leads.html" }],
       fallback: [],
     };
   },
@@ -73,6 +73,9 @@ const nextConfig: NextConfig = {
     return [
       { source: "/:path*", headers: securityHeaders },
       { source: "/api/:path*", headers: [{ key: "Cache-Control", value: "no-store" }] },
+      // Private leads page: its card scanner runs the Tesseract text reader as WebAssembly.
+      { source: "/vendor/tesseract/:path*", headers: [{ key: "Content-Security-Policy", value: csp.replace("script-src 'self' 'unsafe-inline'", "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'") }] },
+      { source: "/leads", headers: [{ key: "Content-Security-Policy", value: csp.replace("script-src 'self' 'unsafe-inline'", "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'") }, { key: "X-Robots-Tag", value: "noindex, nofollow" }, { key: "Cache-Control", value: "no-store" }] },
     ];
   },
 };
