@@ -62,7 +62,12 @@ export default function Footer() {
         {"FLYHI".split("").map((c, i) => <span key={i} className={`ch inline-block ${i === 4 ? "text-red" : ""}`}>{c}</span>)}
       </div>
       <div className="flex flex-col justify-between gap-2 border-t border-[#1e1e1e] pt-7 text-[14px] text-[#8a8a8a] sm:flex-row">
-        <span>© 2026 FlyHi Social. All rights reserved.</span><span>Made in Bhubaneswar</span>
+        <span>© 2026 FlyHi Social. All rights reserved.</span>
+        <nav aria-label="Legal" className="flex gap-5">
+          <TransitionLink href="/privacy" className="hover:text-white">Privacy</TransitionLink>
+          <TransitionLink href="/terms" className="hover:text-white">Terms</TransitionLink>
+        </nav>
+        <span>Made in Bhubaneswar</span>
       </div>
     </footer>
   );

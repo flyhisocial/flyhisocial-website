@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { site } from "@/lib/content";
 import { SplitReveal, Reveal, Magnetic, Arrow } from "../effects";
 import SocialLinks from "../SocialLinks";
+import TransitionLink from "../TransitionLink";
 
 // Enquiries go to our own /api/contact route, which validates, rate-limits and forwards
 // to n8n server-side. If the webhook isn't configured yet, we fall back to the mail app.
@@ -86,6 +87,7 @@ export default function Contact() {
               <label htmlFor="c-website">Website</label>
               <input id="c-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
             </div>
+            <p className="text-[14px] leading-relaxed">We use these details only to reply to you. See our <TransitionLink href="/privacy" className="font-semibold underline underline-offset-4">privacy policy</TransitionLink>.</p>
             <div className="flex flex-wrap items-center gap-4">
               <button type="submit" disabled={state === "sending"} className="btn btn-ink">
                 {state === "sending" ? "Sending…" : "Send enquiry"} <Arrow />

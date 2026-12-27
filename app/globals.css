@@ -204,3 +204,14 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .tilt { transform: none; }
   *, *::before, *::after { transition-duration: .01ms !important; }
 }
+
+/* Privacy and terms pages */
+.legal > :is(h2, p, ul) { max-width: 760px; }
+.legal h2 { margin-top: 48px; font-size: 26px; font-weight: 800; letter-spacing: -0.02em; }
+.legal > p, .legal li { margin-top: 14px; font-size: 17px; line-height: 1.65; color: #d6d6d6; }
+.legal > p.muted { font-size: 15px; color: var(--color-mute); }
+.legal > p.lead { font-size: 20px; }
+.legal ul { list-style: disc; padding-left: 22px; }
+.legal b { color: #fff; }
+.legal > :is(p, ul) a { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+.legal > :is(p, ul) a:hover { color: var(--color-red); }

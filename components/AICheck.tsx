@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { site } from "@/lib/content";
 import { getLenis } from "@/lib/motion";
 import { Arrow, Magnetic } from "./effects";
+import TransitionLink from "./TransitionLink";
 
 type Finding = { id: string; kind: "copy" | "design"; label: string; points: number; detail: string; why: string; evidence: string[] };
 type QuickWin = { id: string; label: string; detail: string };
@@ -208,6 +209,7 @@ function Offer({ clean, wa, host, score, verdict }: { clean: boolean; wa: string
             <label className="sr-only" htmlFor="cb-contact">Phone or WhatsApp number</label>
             <input id="cb-contact" name="contact" required inputMode="tel" placeholder="Phone or WhatsApp number" className={field} />
             <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
+            <p className="text-[14px] leading-relaxed text-[#595959]">We use these details only to call you back. See our <TransitionLink href="/privacy" className="font-semibold underline underline-offset-4">privacy policy</TransitionLink>.</p>
             <button type="submit" disabled={sent === "sending"} className="btn btn-line mt-2 w-fit disabled:opacity-60">
               {sent === "sending" ? "Sending…" : "Request a call"}
             </button>
