@@ -52,6 +52,30 @@
 
   footer { text-align:center; color:#666; font-size:12px; margin-top:36px; line-height:1.7; }
   footer a { color:#888; }
+
+  .person { display:flex; gap:14px; align-items:center; background:#111; border:1px solid #262626; border-left:4px solid var(--red); border-radius:12px; padding:16px; margin:-8px 0 18px; }
+  .person[hidden] { display:none; }
+  .ini { width:52px; height:52px; flex:none; border-radius:50%; background:var(--red); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:900; font-size:19px; }
+  .pk { color:var(--muted); font-size:12px; }
+  .pn { font-weight:900; font-size:19px; line-height:1.2; margin-top:2px; }
+  .pt { color:#cfcfcf; font-size:13px; margin-top:2px; }
+  .pbtn { display:flex; gap:8px; margin-top:10px; flex-wrap:wrap; }
+  .pbtn a, .pbtn button { height:36px; padding:0 14px; border-radius:8px; font:700 13px 'Archivo',sans-serif; display:inline-flex; align-items:center; text-decoration:none; border:0; cursor:pointer; }
+  .pbtn .p1 { background:#fff; color:#000; } .pbtn .p2 { background:var(--red); color:#fff; } .pbtn .p3 { background:transparent; color:#fff; border:1px solid #444; }
+  .lead { background:#0d0d0d; border:1px solid #262626; border-radius:12px; padding:18px 16px; margin:4px 0 6px; }
+  .lead h2 { font-size:18px; font-weight:900; }
+  .lead p.s { color:#bdbdbd; font-size:14px; line-height:1.5; margin:6px 0 14px; }
+  .lead label { display:block; font-size:12px; color:var(--muted); margin:10px 0 5px; }
+  .lead input, .lead textarea { width:100%; background:#000; border:1px solid #333; border-radius:8px; color:#fff; font:16px 'Archivo',sans-serif; padding:11px 12px; }
+  .lead input:focus, .lead textarea:focus { outline:2px solid var(--red); outline-offset:1px; border-color:transparent; }
+  .lead textarea { min-height:70px; resize:vertical; }
+  .lead .hp { position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
+  .lead button[type=submit] { width:100%; height:48px; margin-top:14px; border:0; border-radius:10px; background:var(--red); color:#fff; font:700 15px 'Archivo',sans-serif; cursor:pointer; }
+  .lead button[disabled] { opacity:.6; }
+  .lead .c { color:#8a8a8a; font-size:12px; line-height:1.5; margin-top:10px; }
+  .lead .c a { color:#bdbdbd; }
+  .lead .msg { font-size:14px; margin-top:10px; }
+  .lead .ok { color:#fff; background:#1a1a1a; border-radius:8px; padding:14px; font-size:15px; line-height:1.5; }
 </style>
 </head>
 <body>
@@ -70,6 +94,20 @@
     <p class="loc">Bhubaneswar, Odisha</p>
   </header>
 
+  <section class="person" id="person" hidden aria-live="polite">
+    <div class="ini" id="pIni"></div>
+    <div>
+      <div class="pk">You scanned the card of</div>
+      <div class="pn" id="pName"></div>
+      <div class="pt" id="pTitle"></div>
+      <div class="pbtn">
+        <a class="p1" id="pCall" data-k="call_person" href="#">Call</a>
+        <a class="p2" id="pWa" data-k="whatsapp_person" href="#" target="_blank" rel="noopener">WhatsApp</a>
+        <button class="p3" id="pSave" data-k="save_person" type="button">Save contact</button>
+      </div>
+    </div>
+  </section>
+
   <div class="primary">
     <a data-k="whatsapp" class="wa" href="https://wa.me/917978559950?text=Hi%20FlyHi%20Social%2C%20I%20found%20you%20through%20your%20links%20page." target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.7-.3-1.4-.7-2-1.3-.6-.5-1-1.1-1.4-1.8-.1-.2 0-.4.1-.5l.4-.5.3-.4v-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.6.6-.9 1.4-.9 2.2.1 1 .5 1.9 1.1 2.7 1.1 1.6 2.5 2.9 4.3 3.7 1.6.7 2.3.7 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.6-.2z"/></svg>
@@ -80,6 +118,24 @@
       Call us
     </a>
   </div>
+
+
+  <form class="lead" id="lead" novalidate>
+    <h2>Share your details</h2>
+    <p class="s" id="leadSub">Leave your number and we'll get back to you. It takes 20 seconds.</p>
+    <label for="lName">Your name</label>
+    <input id="lName" name="name" autocomplete="name" required maxlength="80">
+    <label for="lContact">Phone or email</label>
+    <input id="lContact" name="contact" autocomplete="tel" inputmode="tel" required maxlength="120">
+    <label for="lCompany">Company or organisation (optional)</label>
+    <input id="lCompany" name="company" autocomplete="organization" maxlength="100">
+    <label for="lNote">What do you need? (optional)</label>
+    <textarea id="lNote" name="note" maxlength="500" placeholder="For example: live streaming for a conference in March"></textarea>
+    <div class="hp" aria-hidden="true"><label for="lWeb">Website</label><input id="lWeb" name="website" tabindex="-1" autocomplete="off"></div>
+    <button type="submit" id="lBtn">Send my details</button>
+    <p class="c">We use these details only to contact you about your enquiry. See our <a href="/privacy">privacy policy</a>.</p>
+    <p class="msg" id="lMsg" role="status"></p>
+  </form>
 
   <div class="label">Website</div>
   <ul>
@@ -167,7 +223,7 @@ document.getElementById('save').addEventListener('click', function () {
 <script>
 {
   var q = new URLSearchParams(location.search).get('s');
-  var ok = ['qr','card','card_aditya','invoice','instagram','stream','nfc'];
+  var ok = ['qr','card','card_aditya','invoice','instagram','stream','nfc','nfc_aditya'];
   var src = ok.indexOf(q) > -1 ? q : (/instagram/i.test(document.referrer) ? 'instagram' : (document.referrer ? 'other' : 'direct'));
   var send = function (link) {
     var data = JSON.stringify({ link: link, source: src });
@@ -178,6 +234,50 @@ document.getElementById('save').addEventListener('click', function () {
   document.addEventListener('click', function (e) {
     var el = e.target.closest('[data-k]');
     if (el) send(el.getAttribute('data-k'));
+  });
+}
+</script>
+<script>
+{
+  var q = new URLSearchParams(location.search).get('s');
+  var people = {
+    santosh: { name: 'Santosh Kumar Panigrahi', title: 'Founder, FlyHi Social', tel: '+919090031316', wa: '917978559950', ini: 'SP' },
+    aditya: { name: 'Aditya Barik', title: 'Production Executive, FlyHi Social', tel: '+917205860681', wa: '917978559950', ini: 'AB' }
+  };
+  var who = { card: 'santosh', nfc: 'santosh', card_aditya: 'aditya', nfc_aditya: 'aditya' }[q] || null;
+  var src = q || 'direct';
+  var p = who && people[who];
+  if (p) {
+    document.getElementById('pIni').textContent = p.ini;
+    document.getElementById('pName').textContent = p.name;
+    document.getElementById('pTitle').textContent = p.title;
+    document.getElementById('pCall').href = 'tel:' + p.tel;
+    document.getElementById('pWa').href = 'https://wa.me/' + p.wa + '?text=' + encodeURIComponent('Hi, I got ' + p.name.split(' ')[0] + "'s card from FlyHi Social.");
+    document.getElementById('pSave').addEventListener('click', function () {
+      var v = ['BEGIN:VCARD','VERSION:3.0','FN:' + p.name,'ORG:FlyHi Social','TITLE:' + p.title.split(',')[0],
+        'TEL;TYPE=CELL:' + p.tel,'TEL;TYPE=WORK:+919090031316','EMAIL;TYPE=WORK:flyhisocials@gmail.com','URL:https://www.flyhisocial.com',
+        'ADR;TYPE=WORK:;;Plot No. 4775/2, B.J.B. Nagar;Bhubaneswar;Odisha;751014;India','NOTE:WhatsApp +91 7978559950','END:VCARD'].join('\r\n');
+      var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([v], { type: 'text/vcard' }));
+      a.download = p.name.replace(/\s+/g, '-') + '.vcf'; document.body.appendChild(a); a.click(); a.remove();
+    });
+    document.getElementById('person').hidden = false;
+    document.getElementById('leadSub').textContent = 'Leave your number and ' + p.name.split(' ')[0] + ' will get back to you. It takes 20 seconds.';
+  }
+  var form = document.getElementById('lead'), btn = document.getElementById('lBtn'), msg = document.getElementById('lMsg'), started = Date.now();
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = form.name.value.trim(), contact = form.contact.value.trim();
+    if (name.length < 2) { msg.textContent = 'Please enter your name.'; form.name.focus(); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(contact) && !/^\+?[0-9\s-]{8,16}$/.test(contact)) { msg.textContent = 'Please enter a phone number or an email address.'; form.contact.focus(); return; }
+    btn.disabled = true; btn.textContent = 'Sending...'; msg.textContent = '';
+    fetch('/api/card-lead', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name: name, contact: contact, company: form.company.value, note: form.note.value, website: form.website.value, card: who || 'company', source: src, startedAt: started }) })
+      .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .then(function () {
+        form.innerHTML = '<div class="ok"><b>Thank you, ' + name.split(' ')[0].replace(/[<>&"]/g, '') + '.</b><br>We have your details and will contact you soon. For anything urgent, WhatsApp us on +91 79785 59950.</div>';
+        try { navigator.sendBeacon('/api/click', new Blob([JSON.stringify({ link: 'lead_submit', source: ['qr','card','card_aditya','invoice','instagram','stream','nfc','nfc_aditya'].indexOf(src) > -1 ? src : 'other' })], { type: 'application/json' })); } catch (x) {}
+      })
+      .catch(function () { btn.disabled = false; btn.textContent = 'Send my details'; msg.textContent = 'That did not go through. Please try again, or WhatsApp us on +91 79785 59950.'; });
   });
 }
 </script>

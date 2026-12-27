@@ -15,6 +15,7 @@ export default function Privacy() {
       <ul>
         <li><b>When you send an enquiry or ask for a call.</b> Your name, the email or phone number you give, what you are interested in, your message and the time you sent it.</li>
         <li><b>When you use the free AI copy checker.</b> The web address you enter. We read that public page to score it. If the page blocks us, we fetch it through a page reader service called Jina AI, which receives the web address only.</li>
+        <li><b>When you share your details on our links page.</b> Your name, the phone number or email you give, your company and your note, and whose visiting card you scanned.</li>
         <li><b>On our links page.</b> Which button was tapped and where the link came from, such as Instagram or a QR code. These counts do not identify you.</li>
         <li><b>Technical records.</b> Your internet address is used for a few minutes to stop spam. Our hosting company also keeps short-term server logs to run and protect the site.</li>
       </ul>
@@ -23,7 +24,7 @@ export default function Privacy() {
       <h2>How we use your details</h2>
       <p>To reply to you, prepare a quotation and do the work you ask for. We will not add you to a marketing list because you sent an enquiry.</p>
       <h2>Who handles it</h2>
-      <p>The website runs on Vercel, enquiries reach us through n8n, our automation tool, and link counts are stored with Supabase in Mumbai. Some of these companies may process data outside India. If you write to us on WhatsApp or by email, WhatsApp or Google handles that message under its own policy.</p>
+      <p>The website runs on Vercel, enquiries reach us through n8n, our automation tool, and link counts and details shared on our links page are stored with Supabase in Mumbai. Some of these companies may process data outside India. If you write to us on WhatsApp or by email, WhatsApp or Google handles that message under its own policy.</p>
       <h2>How long we keep it</h2>
       <p>We keep an enquiry for as long as we are discussing or doing work with you. Invoices and payment records are kept for as long as tax law requires. You can ask us to delete an enquiry at any time.</p>
       <h2>Your choices</h2>
