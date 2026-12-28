@@ -178,6 +178,8 @@ export const projects: Project[] = [
     accent: "#EC3013",
     cover: "ISACON",
     coverSub: "17 HYBRID SESSIONS · SEPT 2026",
+    image: "/media/work-isacon.jpg",
+    alt: "Illustration of the LED wall at ISACON Odisha 2026: a hybrid paper session with the remote presenter, chairperson and moderator on screen, and the FlyHi session timer visible to the presenter inside the feed",
     challenge:
       "Paper and e-poster sessions ran daily across two weeks, with presenters joining remotely and strict timing rules for every slot.",
     work: [
