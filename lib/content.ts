@@ -308,7 +308,7 @@ export const saasProducts: Product[] = [
   { name: "FaceFind", status: "Live", art: "face", body: "Guests take one selfie and find every event photo they're in, from an album a studio scans once.", url: "https://facefind.flyhisocial.com",
     demo: { label: "See how it works", href: "https://facefind.flyhisocial.com/#studios" } },
   { name: "FlyHi Sports Live", status: "Live", art: "sports", body: "Live scoring and stream graphics for cricket, football, kabaddi, rugby and more: players register with a photo, every play is scored from a phone, and OBS shows the graphics.", url: "https://sports.flyhisocial.com",
-    demo: { label: "See the graphics for each game", href: "https://sports.flyhisocial.com/#games" } },
+    demo: { label: "Watch a demo match", href: "https://sports.flyhisocial.com/#demo" } },
   { name: "FlyHi Live Q&A", status: "Live", art: "qa", body: "Conference audiences scan a QR on the LED wall to ask the speaker questions, and halls can run live QR quizzes. Used at OESCON 2026.", url: "https://qa.flyhisocial.com",
     demo: { label: "Try the live demo hall", href: "https://qa.flyhisocial.com/#demo" } },
   { name: "FlyHi Live Studio", status: "Live", art: "studio", body: "Our browser control room for multi-camera shows: switch cameras, name speakers on screen and stream to YouTube, Facebook and Instagram at once.", url: "https://studio.flyhisocial.com",
