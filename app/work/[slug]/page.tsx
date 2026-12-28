@@ -43,7 +43,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
       "@context": "https://schema.org", "@type": "BreadcrumbList",
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "Home", item: site.url },
-        { "@type": "ListItem", position: 2, name: "Work", item: `${site.url}/#work` },
+        { "@type": "ListItem", position: 2, name: "Work", item: `${site.url}/work` },
         { "@type": "ListItem", position: 3, name: p.name, item: url },
       ],
     },

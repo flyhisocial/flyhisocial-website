@@ -27,7 +27,7 @@ export default function CaseStudy({ project: p, next }: { project: Project; next
   return (
     <article>
       <header className="wrap flex flex-col gap-8 pb-14 pt-36 md:pt-48">
-        <Reveal delay={0.5}><TransitionLink href="/#work" className="inline-flex items-center gap-2 text-[15px] font-semibold text-mute hover:text-white">
+        <Reveal delay={0.5}><TransitionLink href="/work" className="inline-flex items-center gap-2 text-[15px] font-semibold text-mute hover:text-white">
           <Arrow className="rotate-180" /> All work</TransitionLink></Reveal>
         <Reveal delay={0.55} className="eyebrow text-mute">{p.kicker}</Reveal>
         <SplitReveal as="h1" onLoad delay={0.65} className="display text-[clamp(52px,9vw,150px)]" lines={[p.name]} />
