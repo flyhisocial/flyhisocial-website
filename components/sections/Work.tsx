@@ -70,6 +70,11 @@ export default function Work() {
         <div className="flex flex-col gap-6">
           <Reveal className="eyebrow text-mute-dark">Selected work</Reveal>
           <SplitReveal className="h2" lines={["Work that ships."]} />
+          <Reveal>
+            <TransitionLink href="/work" className="inline-flex items-center gap-2 text-[16px] font-semibold hover:text-red-deep">
+              All work and videos <Arrow />
+            </TransitionLink>
+          </Reveal>
         </div>
         <div role="group" aria-label="Filter work" className="flex flex-wrap gap-2">
           {FILTERS.map((f) => {

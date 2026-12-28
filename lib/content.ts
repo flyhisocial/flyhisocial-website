@@ -149,6 +149,8 @@ export const projects: Project[] = [
     accent: "#EC3013",
     cover: "NATURE‑CM",
     coverSub: "14–16 NOV 2026 · BHUBANESWAR",
+    image: "/media/work-naturecm.jpg",
+    alt: "The naturecm.org homepage: NATURE-CM 2026 national seminar on critical minerals, with organisers, sponsors and the latest updates",
     challenge:
       "A national seminar needed one partner to carry it from announcement to the event itself: online presence, registrations and the story told on social.",
     work: [
@@ -202,6 +204,8 @@ export const projects: Project[] = [
     accent: "#0E9D6A",
     cover: "SANHEM",
     coverSub: "SANHEMHEALTH.COM",
+    image: "/media/work-sanhem.jpg",
+    alt: "The SANHEM Health homepage: describe how you feel to the AI Health Expert and book a verified doctor, with an appointment confirmed on WhatsApp",
     challenge:
       "Patients in Tier 2 and 3 cities struggle to find the right doctor and clinics lose bookings to phone tag.",
     work: [
@@ -295,7 +299,8 @@ export const aiSolutions: Solution[] = [
 export type ProductArt = "health" | "desk" | "face" | "sports" | "qa" | "studio" | "social";
 export type Product = { name: string; status: string; body: string; url?: string; demo?: { label: string; href: string }; art: ProductArt };
 export const saasProducts: Product[] = [
-  { name: "SANHEM Health", status: "Live", art: "health", body: "AI-guided doctor discovery and booking with WhatsApp confirmations.", url: "https://sanhemhealth.com" },
+  { name: "SANHEM Health", status: "Live", art: "health", body: "AI-guided doctor discovery and booking with WhatsApp confirmations.", url: "https://sanhemhealth.com",
+    demo: { label: "Try the AI Health Expert", href: "https://sanhemhealth.com/ai-expert" } },
   { name: "Event Desk", status: "Live", art: "desk", body: "Event registration, QR passes, venue check-in, badge printing and meal claims.", url: "https://events.flyhisocial.com/event-desk",
     demo: { label: "Watch the demo video", href: "https://events.flyhisocial.com/event-desk#video" } },
   { name: "FaceFind", status: "Live", art: "face", body: "Guests take one selfie and find every event photo they're in, from an album a studio scans once.", url: "https://facefind.flyhisocial.com",

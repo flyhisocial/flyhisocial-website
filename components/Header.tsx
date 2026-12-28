@@ -11,7 +11,7 @@ import { solutions } from "@/lib/solutions";
 import { services } from "@/lib/services";
 
 const NAV = [
-  { href: "/#work", label: "Work" },
+  { href: "/work", label: "Work" },
   { href: "/#services", label: "Services" },
   { href: "/#ai", label: "AI" },
   { href: "/#products", label: "Products" },

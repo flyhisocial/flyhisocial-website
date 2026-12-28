@@ -37,7 +37,7 @@ export default function Footer() {
         </nav>
         <nav aria-label="Studio" className="flex flex-col gap-3.5 text-[15px] text-[#b5b5b5] lg:col-span-2">
           <div className="text-[12px] font-bold tracking-[0.16em] text-white">STUDIO</div>
-          <TransitionLink href="/#work" className="hover:text-red">Work</TransitionLink>
+          <TransitionLink href="/work" className="hover:text-red">Work</TransitionLink>
           <TransitionLink href="/#ai" className="hover:text-red">AI solutions</TransitionLink>
           <TransitionLink href="/#packages" className="hover:text-red">Packages</TransitionLink>
           <TransitionLink href="/check" className="hover:text-red">Free AI copy check</TransitionLink>

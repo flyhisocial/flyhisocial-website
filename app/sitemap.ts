@@ -12,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: site.url, lastModified, changeFrequency: "weekly", priority: 1 },
     { url: `${site.url}/check`, lastModified, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${site.url}/work`, lastModified, changeFrequency: "weekly", priority: 0.9 },
     ...["privacy", "terms"].map((p) => ({ url: `${site.url}/${p}`, lastModified, changeFrequency: "yearly" as const, priority: 0.3 })),
     ...services.map((s) => ({ url: `${site.url}/services/${s.slug}`, lastModified, changeFrequency: "monthly" as const, priority: 0.9 })),
     ...solutions.map((s) => ({ url: `${site.url}/services/${s.slug}`, lastModified, changeFrequency: "monthly" as const, priority: 0.8 })),

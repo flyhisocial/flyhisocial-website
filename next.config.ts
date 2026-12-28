@@ -2,13 +2,15 @@ import type { NextConfig } from "next";
 
 const isProd = process.env.NODE_ENV === "production";
 
-// Content Security Policy: only our own scripts, styles, fonts, media and API.
+// Content Security Policy: only our own scripts, styles, fonts, media and API,
+// plus YouTube thumbnails and the privacy-enhanced YouTube player on /work.
 // 'unsafe-inline' is needed for Next's inline bootstrap scripts on a statically rendered site.
 const csp = [
   "default-src 'self'",
   "script-src 'self' 'unsafe-inline'",
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob:",
+  "img-src 'self' data: blob: https://i.ytimg.com",
+  "frame-src https://www.youtube-nocookie.com",
   "media-src 'self'",
   "font-src 'self'",
   "connect-src 'self'",

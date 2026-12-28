@@ -1,4 +1,5 @@
 import { homeFaqs, projects, saasProducts, site } from "@/lib/content";
+import { videos, watchUrlOf } from "@/lib/videos";
 import { services } from "@/lib/services";
 import { solutions } from "@/lib/solutions";
 
@@ -31,7 +32,11 @@ export function GET() {
     `- [Free AI Copy Checker](${site.url}/check): scores how AI-written a web page sounds and quotes the lines that give it away.`,
     "",
     "## Work",
+    `- [All work and videos](${site.url}/work): live streams, product demos, films and case studies.`,
     ...projects.map((p) => `- [${p.name}](${site.url}/work/${p.slug}): ${p.summary}`),
+    "",
+    "## Videos",
+    ...videos.map((v) => `- [${v.title}](${watchUrlOf(v)}) (${v.category}, ${v.date}): ${v.blurb}`),
     "",
     "## FAQs",
     ...homeFaqs.map((f) => `- ${f.q} ${f.a}`),
