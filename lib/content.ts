@@ -291,14 +291,22 @@ export const aiSolutions: Solution[] = [
   { name: "Custom AI tools & SaaS", body: "Dashboards, portals and AI tools built around how your business actually works.", tags: ["Dashboards", "Portals", "SaaS"] },
 ];
 
-export type Product = { name: string; status: string; body: string; url?: string };
+/* demo: the best public way to see the product working. art: which animated preview the card plays. */
+export type ProductArt = "health" | "desk" | "face" | "sports" | "qa" | "studio" | "social";
+export type Product = { name: string; status: string; body: string; url?: string; demo?: { label: string; href: string }; art: ProductArt };
 export const saasProducts: Product[] = [
-  { name: "SANHEM Health", status: "Live", body: "AI-guided doctor discovery and booking with WhatsApp confirmations.", url: "https://sanhemhealth.com" },
-  { name: "Event Desk", status: "Live", body: "Event registration, QR passes, venue check-in, badge printing and meal claims.", url: "https://events.flyhisocial.com" },
-  { name: "FaceFind", status: "Live", body: "Guests take one selfie and find every event photo they're in, from an album a studio scans once.", url: "https://facefind.flyhisocial.com" },
-  { name: "FlyHi Sports Live", status: "Live", body: "Live scoring and stream graphics for cricket, football, kabaddi, rugby and more: players register with a photo, every play is scored from a phone, and OBS shows the graphics.", url: "https://sports.flyhisocial.com" },
-  { name: "FlyHi Live Q&A", status: "Live", body: "Conference audiences scan a QR on the LED wall to ask the speaker questions, and halls can run live QR quizzes. Used at OESCON 2026.", url: "https://qa.flyhisocial.com" },
-  { name: "NexusFlow Marketing OS", status: "Built", body: "Plan, publish and track social media across Instagram, Facebook, X and YouTube from one screen." },
+  { name: "SANHEM Health", status: "Live", art: "health", body: "AI-guided doctor discovery and booking with WhatsApp confirmations.", url: "https://sanhemhealth.com" },
+  { name: "Event Desk", status: "Live", art: "desk", body: "Event registration, QR passes, venue check-in, badge printing and meal claims.", url: "https://events.flyhisocial.com/event-desk",
+    demo: { label: "Watch the demo video", href: "https://events.flyhisocial.com/event-desk#video" } },
+  { name: "FaceFind", status: "Live", art: "face", body: "Guests take one selfie and find every event photo they're in, from an album a studio scans once.", url: "https://facefind.flyhisocial.com",
+    demo: { label: "See how it works", href: "https://facefind.flyhisocial.com/#studios" } },
+  { name: "FlyHi Sports Live", status: "Live", art: "sports", body: "Live scoring and stream graphics for cricket, football, kabaddi, rugby and more: players register with a photo, every play is scored from a phone, and OBS shows the graphics.", url: "https://sports.flyhisocial.com",
+    demo: { label: "See the graphics for each game", href: "https://sports.flyhisocial.com/#games" } },
+  { name: "FlyHi Live Q&A", status: "Live", art: "qa", body: "Conference audiences scan a QR on the LED wall to ask the speaker questions, and halls can run live QR quizzes. Used at OESCON 2026.", url: "https://qa.flyhisocial.com",
+    demo: { label: "Try the live demo hall", href: "https://qa.flyhisocial.com/#demo" } },
+  { name: "FlyHi Live Studio", status: "Live", art: "studio", body: "Our browser control room for multi-camera shows: switch cameras, name speakers on screen and stream to YouTube, Facebook and Instagram at once.", url: "https://studio.flyhisocial.com",
+    demo: { label: "See how it works", href: "https://studio.flyhisocial.com/#how" } },
+  { name: "NexusFlow Marketing OS", status: "Built", art: "social", body: "Plan, publish and track social media across Instagram, Facebook, X and YouTube from one screen." },
 ];
 
 export const marquee = [
