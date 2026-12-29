@@ -251,7 +251,7 @@ export type Package = { name: string; bestFor: string; body: string; includes: s
 export const packages: Package[] = [
   {
     name: "WhatsApp AI Assistant",
-    bestFor: "Clinics, salons, coaching centres, service businesses", hot: true,
+    bestFor: "Clinics, salons, coaching centres, service businesses",
     price: "₹14,999", monthly: "+ ₹2,999/month", delivery: "Live in 7 days",
     body: "An assistant on your WhatsApp number that answers questions, takes bookings and follows up, 24/7.",
     includes: ["Trained on your services, prices & FAQs", "Bookings with reminders", "Hands over to a human when needed", "Weekly conversation report"],
@@ -279,6 +279,22 @@ export const packages: Package[] = [
   },
 ];
 
+/* The event package is quoted, not fixed: every conference differs in delegates, halls and days. */
+export const eventPackage = {
+  name: "Conference Package",
+  bestFor: "Conferences, CMEs, seminars and annual meets",
+  body: "Registration desk, live stream, audience Q&A and guest photos, run by one team instead of four vendors.",
+  includes: [
+    "Online registration, QR passes and badges printed at the desk",
+    "Meal, kit and workshop counters that stop double claims",
+    "Multi-camera live stream to YouTube, Facebook or Zoom",
+    "Audience questions from phones to the LED wall",
+    "Every guest finds their own photos with one selfie",
+    "Certificates and a full report after the event",
+  ],
+  products: ["Event Desk", "FlyHi Live Studio", "FlyHi Live Q&A", "FaceFind"],
+};
+
 export const process = [
   { num: "01", name: "Discover", body: "We learn the business, the audience and what success looks like." },
   { num: "02", name: "Design", body: "Brand, interface and story, shaped and tested before a line of code." },
@@ -297,23 +313,22 @@ export const aiSolutions: Solution[] = [
   { name: "Custom AI tools & SaaS", body: "Dashboards, portals and AI tools built around how your business actually works.", tags: ["Dashboards", "Portals", "SaaS"] },
 ];
 
-/* demo: the best public way to see the product working. art: which animated preview the card plays. */
-export type ProductArt = "health" | "desk" | "face" | "sports" | "qa" | "studio" | "social";
+/* Event products first: they earn most. demo: the best public way to see the product working. art: which animated preview the card plays. */
+export type ProductArt = "health" | "desk" | "face" | "sports" | "qa" | "studio";
 export type Product = { name: string; status: string; body: string; url?: string; demo?: { label: string; href: string }; art: ProductArt };
 export const saasProducts: Product[] = [
-  { name: "SANHEM Health", status: "Live", art: "health", body: "AI-guided doctor discovery and booking with WhatsApp confirmations.", url: "https://sanhemhealth.com",
-    demo: { label: "Try the AI Health Expert", href: "https://sanhemhealth.com/ai-expert" } },
   { name: "Event Desk", status: "Live", art: "desk", body: "Event registration, QR passes, venue check-in, badge printing and meal claims.", url: "https://events.flyhisocial.com/event-desk",
     demo: { label: "Watch the demo video", href: "https://events.flyhisocial.com/event-desk#video" } },
+  { name: "FlyHi Live Q&A", status: "Live", art: "qa", body: "Conference audiences scan a QR on the LED wall to ask the speaker questions, and halls can run live QR quizzes. Used at OESCON 2026.", url: "https://qa.flyhisocial.com",
+    demo: { label: "Try the live demo hall", href: "https://qa.flyhisocial.com/#demo" } },
   { name: "FaceFind", status: "Live", art: "face", body: "Guests take one selfie and find every event photo they're in, from an album a studio scans once.", url: "https://facefind.flyhisocial.com",
     demo: { label: "See how it works", href: "https://facefind.flyhisocial.com/#studios" } },
   { name: "FlyHi Sports Live", status: "Live", art: "sports", body: "Live scoring and stream graphics for cricket, football, kabaddi, rugby and more: players register with a photo, every play is scored from a phone, and OBS shows the graphics.", url: "https://sports.flyhisocial.com",
     demo: { label: "Watch a demo match", href: "https://sports.flyhisocial.com/#demo" } },
-  { name: "FlyHi Live Q&A", status: "Live", art: "qa", body: "Conference audiences scan a QR on the LED wall to ask the speaker questions, and halls can run live QR quizzes. Used at OESCON 2026.", url: "https://qa.flyhisocial.com",
-    demo: { label: "Try the live demo hall", href: "https://qa.flyhisocial.com/#demo" } },
   { name: "FlyHi Live Studio", status: "Live", art: "studio", body: "Our browser control room for multi-camera shows: switch cameras, name speakers on screen and stream to YouTube, Facebook and Instagram at once.", url: "https://studio.flyhisocial.com",
     demo: { label: "See how it works", href: "https://studio.flyhisocial.com/#how" } },
-  { name: "NexusFlow Marketing OS", status: "Built", art: "social", body: "Plan, publish and track social media across Instagram, Facebook, X and YouTube from one screen." },
+  { name: "SANHEM Health", status: "Live", art: "health", body: "AI-guided doctor discovery and booking with WhatsApp confirmations.", url: "https://sanhemhealth.com",
+    demo: { label: "Try the AI Health Expert", href: "https://sanhemhealth.com/ai-expert" } },
 ];
 
 export const marquee = [

@@ -31,11 +31,10 @@ const LABELS: Record<ProductArt, string> = {
   sports: "Animated example: a cricket score bar updates ball by ball and shows a SIX banner.",
   qa: "Animated example: an audience question arrives from a phone and climbs the list on the hall screen.",
   studio: "Animated example: the control room previews a camera, takes it to program and names the speaker on screen.",
-  social: "Animated example: posts are scheduled across the week and published to each platform.",
 };
 
 export default function ProductDemo({ art }: { art: ProductArt }) {
-  const Demo = { health: Health, desk: Desk, face: Face, sports: Sports, qa: QA, studio: Studio, social: Social }[art];
+  const Demo = { health: Health, desk: Desk, face: Face, sports: Sports, qa: QA, studio: Studio }[art];
   return (
     <div role="img" aria-label={LABELS[art]} className="relative aspect-[16/10] overflow-hidden rounded-[16px] border border-[#222] bg-[#111]">
       <div aria-hidden="true" className="absolute inset-0"><Demo /></div>
@@ -223,31 +222,6 @@ function Studio() {
           ))}
           <span className={`rounded-[4px] px-3 py-1 text-[10px] font-extrabold transition-colors duration-200 ${s === 2 ? "bg-red text-white" : "bg-white text-black"}`}>TAKE</span>
         </div>
-      </Frame>
-    </div>
-  );
-}
-
-/* NexusFlow: a week of posts scheduled and published */
-function Social() {
-  const [ref, s] = useLoop(7, 1100);
-  const days = ["Mon", "Tue", "Wed", "Thu", "Fri"];
-  const posts = [["IG", 0], ["FB", 1], ["YT", 2], ["X", 3], ["IG", 4]] as const;
-  return (
-    <div ref={ref} className="h-full">
-      <Frame>
-        <span className="text-[10px] font-bold uppercase tracking-[0.12em] text-[#777]">This week</span>
-        <div className="grid flex-1 grid-cols-5 gap-1.5">
-          {days.map((d, i) => (
-            <div key={d} className="flex flex-col gap-1.5 rounded-[8px] bg-[#161616] p-1.5">
-              <span className="text-[10px] text-[#888]">{d}</span>
-              {posts.filter(([, day]) => day === i).map(([p]) => (
-                <span key={p + i} className={`rounded-[4px] py-1 text-center text-[10px] font-bold ${s > i ? "bg-white text-black" : "bg-white/10 text-transparent"} transition-all duration-500`}>{p}</span>
-              ))}
-            </div>
-          ))}
-        </div>
-        <div className={`self-start rounded-full bg-white/10 px-3 py-1 text-[11px] ${show(s >= 6)}`}>5 posts scheduled · 2 published</div>
       </Frame>
     </div>
   );

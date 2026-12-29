@@ -46,20 +46,24 @@ const nextConfig: NextConfig = {
   productionBrowserSourceMaps: false, // don't ship source maps to visitors
   reactStrictMode: true,
   images: { unoptimized: true },
-  // Addresses the old site (or people) may use, sent to the new solution pages.
+  // Addresses the old site (or people) may use, sent to the matching service or solution page.
   async redirects() {
     const map: Record<string, string> = {
-      "cloud-computing-ai": "cloud-computing-ai", "cloud-computing": "cloud-computing-ai", "cloud-computing-and-ai": "cloud-computing-ai",
+      "cloud-computing-ai": "cloud-erp-enterprise", "cloud-computing": "cloud-erp-enterprise", "cloud-computing-and-ai": "cloud-erp-enterprise",
       "erp-solutions": "erp-solutions", "erp": "erp-solutions",
-      "app-web-development": "app-development", "app-and-web-development": "app-development", "app-development": "app-development",
-      "digital-marketing": "digital-marketing", "event-management": "event-management",
+      "app-web-development": "web-app-development", "app-and-web-development": "web-app-development", "app-development": "web-app-development",
+      "digital-marketing": "branding-digital-marketing", "event-management": "event-management",
       "marine-consultancy": "marine-consultancy", "marine": "marine-consultancy",
     };
     return [
       // One canonical address: www.flyhisocial.com → flyhisocial.com, so Google doesn't see two copies of every page.
       { source: "/:path*", has: [{ type: "host", value: "www.flyhisocial.com" }], destination: "https://flyhisocial.com/:path*", permanent: true },
       ...Object.entries(map).map(([from, to]) => ({ source: `/${from}`, destination: `/services/${to}`, permanent: true })),
-      { source: "/services/app-web-development", destination: "/services/app-development", permanent: true },
+      { source: "/services/app-web-development", destination: "/services/web-app-development", permanent: true },
+      // These solution pages were merged into their service pages so the two stop competing on Google.
+      { source: "/services/app-development", destination: "/services/web-app-development", permanent: true },
+      { source: "/services/digital-marketing", destination: "/services/branding-digital-marketing", permanent: true },
+      { source: "/services/cloud-computing-ai", destination: "/services/cloud-erp-enterprise", permanent: true },
     ];
   },
   // Link-in-bio page (Instagram bio, invoice QR code). Static file in /public, served at /links.

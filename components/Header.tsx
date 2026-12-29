@@ -7,14 +7,14 @@ import { Wordmark } from "./Brand";
 import { Arrow, Magnetic } from "./effects";
 import { gsap, getLenis, prefersReducedMotion } from "@/lib/motion";
 import { practices, saasProducts } from "@/lib/content";
-import { solutions } from "@/lib/solutions";
+import { menuSolutions } from "@/lib/solutions";
 import { services } from "@/lib/services";
 
 const NAV = [
   { href: "/work", label: "Work" },
   { href: "/#services", label: "Services" },
-  { href: "/#ai", label: "AI" },
   { href: "/#products", label: "Products" },
+  { href: "/#ai", label: "AI" },
   { href: "/#packages", label: "Packages" },
   { href: "/check", label: "AI check" },
   { href: "/#about", label: "About" },
@@ -99,7 +99,7 @@ export default function Header() {
                   <div className="grid grid-cols-5 gap-6 border-t border-[#1e1e1e] pt-8">
                     {practices.map((p) => {
                       const svc = services.find((x) => x.practice === p.name)!;
-                      const subs = solutions.filter((x) => x.parent === svc.slug);
+                      const subs = menuSolutions.filter((x) => x.parent === svc.slug);
                       return (
                         <div key={p.num} className="mega-col flex flex-col gap-4">
                           <span className="text-[13px] font-semibold text-red">{p.num}</span>
@@ -152,7 +152,7 @@ export default function Header() {
           <div className="mt-8 flex flex-col gap-3 border-t border-[#1e1e1e] pt-6">
             <span className="text-[12px] font-bold tracking-[0.16em] text-mute">SOLUTIONS</span>
             <ul className="grid grid-cols-2 gap-x-4 gap-y-3 text-[15px] font-semibold text-[#d0d0d0]">
-              {solutions.map((x) => (
+              {menuSolutions.map((x) => (
                 <li key={x.slug}><TransitionLink href={`/services/${x.slug}`} onClick={() => setOpen(false)} className="hover:text-red">{x.name}</TransitionLink></li>
               ))}
             </ul>
