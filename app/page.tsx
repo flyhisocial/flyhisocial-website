@@ -3,6 +3,7 @@ import Marquee from "@/components/sections/Marquee";
 import About from "@/components/sections/About";
 import Services from "@/components/sections/Services";
 import Work from "@/components/sections/Work";
+import Products from "@/components/sections/Products";
 import AIAutomation from "@/components/sections/AIAutomation";
 import Process from "@/components/sections/Process";
 import Packages from "@/components/sections/Packages";
@@ -28,6 +29,7 @@ export default function Home() {
       <About />
       <Services />
       <Work />
+      <Products />
       <AIAutomation />
       <Process />
       <Packages />

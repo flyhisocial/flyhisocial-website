@@ -24,72 +24,13 @@ export type Solution = {
   faqs: { q: string; a: string }[];
   desk: string; // "cloud & AI desk"
   ctaLine: string;
+  menu?: false; // kept out of the main menu until there is a case study to show
 };
 
 export const solutions: Solution[] = [
   {
-    slug: "cloud-computing-ai",
-    name: "Cloud Computing & AI",
-    parent: "cloud-erp-enterprise",
-    scene: "cloud",
-    seoTitle: "Cloud & AI Integration: AWS, Azure, GCP",
-    metaDescription:
-      "Cloud infrastructure on AWS, Azure and Google Cloud, plus practical AI integration with Gemini, ChatGPT, Claude and Copilot. FlyHi Social, Bhubaneswar.",
-    headline: ["Cloud and AI,", "built to scale."],
-    lede: "Scalable cloud infrastructure and practical AI integration, from moving your first workload to running AI across your operations.",
-    statement: [
-      "We design cloud foundations that stay fast, secure and affordable as you grow,",
-      "then put AI to work on top of them, where it saves real time.",
-    ],
-    overview: [
-      "Cloud done well is invisible: pages load fast, releases don't cause downtime, backups exist and the monthly bill makes sense. We plan, migrate and run infrastructure on the platform that fits you, not the one we happen to prefer.",
-      "On top of that foundation we connect the AI models that suit each job, such as document reading, assistants, search and forecasting, with clear boundaries on what data each model can see.",
-    ],
-    groups: [
-      {
-        title: "Cloud ecosystems",
-        intro: "The platforms and practices we build on.",
-        items: [
-          { name: "Amazon Web Services", mark: "AWS", body: "Well-architected AWS setups covering compute, storage, databases and networking, with security and cost controls from day one." },
-          { name: "Microsoft Azure", mark: "AZ", body: "Azure environments for organisations already on Microsoft 365, with identity, access and backups done properly." },
-          { name: "Google Cloud", mark: "GCP", body: "Google Cloud for data-heavy work: BigQuery pipelines, serverless apps and analytics dashboards." },
-          { name: "Kubernetes", mark: "K8s", body: "Container platforms that scale services up and down automatically, with zero-downtime releases." },
-          { name: "Terraform", mark: "TF", body: "Infrastructure as code, so every environment is repeatable, reviewable and quick to rebuild." },
-          { name: "Observability", icon: "pulse", body: "Monitoring, logs and alerts, so you hear about problems before your customers do." },
-        ],
-      },
-      {
-        title: "AI platforms",
-        intro: "The models we integrate, matched to the task.",
-        items: [
-          { name: "Gemini", mark: "GEM", body: "Google's Gemini models for multimodal work: documents, images and long reports." },
-          { name: "ChatGPT", mark: "GPT", body: "OpenAI models for chat assistants, drafting and pulling structured data out of messy text." },
-          { name: "Claude", mark: "CL", body: "Anthropic's Claude for careful reasoning over long documents, and the assistants we build for clients." },
-          { name: "Copilot", mark: "CP", body: "Microsoft Copilot rolled out across Microsoft 365, with sensible data boundaries and team training." },
-          { name: "Llama (Meta AI)", mark: "LL", body: "Open models self-hosted inside your own infrastructure when data must never leave it." },
-          { name: "Perplexity", mark: "PX", body: "Research assistants that answer with cited sources, for teams that need to check the facts." },
-        ],
-      },
-    ],
-    steps: [
-      { name: "Assess", body: "Map what you run today, what it costs and where the risks are." },
-      { name: "Architect", body: "A clear target design covering platform, security, backups and budget, agreed before we build." },
-      { name: "Migrate & build", body: "Move workloads in phases, automate deployments and connect the AI services." },
-      { name: "Operate", body: "Monitoring, cost reviews and improvements every month." },
-    ],
-    featured: "sanhem-health",
-    faqs: [
-      { q: "Which cloud should we choose: AWS, Azure or Google Cloud?", a: "It depends on what you already use and what you're building. Microsoft-heavy organisations often fit Azure, data and analytics work suits Google Cloud, and AWS has the broadest range of services. We recommend one after looking at your systems, skills and budget." },
-      { q: "Can you move our existing systems to the cloud?", a: "Yes. We migrate in phases, usually starting with the least risky workloads, with backups and a rollback plan at every step." },
-      { q: "How do you keep cloud costs under control?", a: "Right-sized servers, auto-scaling, budgets with alerts and a monthly review of what's being paid for. Most savings come from switching off what nobody uses." },
-      { q: "How do you use AI with our private data?", a: "We give each AI model only the data its task needs, use business agreements that exclude your data from training, and self-host open models when data must stay in-house." },
-      { q: "Do you provide ongoing cloud support?", a: "Yes. That includes monitoring, updates, security patches and help when something changes in your business." },
-    ],
-    desk: "cloud & AI desk",
-    ctaLine: "Ready to scale?",
-  },
-  {
     slug: "erp-solutions",
+    menu: false,
     name: "ERP Solutions",
     parent: "cloud-erp-enterprise",
     scene: "enterprise",
@@ -148,109 +89,6 @@ export const solutions: Solution[] = [
     ctaLine: "Ready to connect the business?",
   },
   {
-    slug: "app-development",
-    name: "App & Web Development",
-    parent: "web-app-development",
-    scene: "build",
-    seoTitle: "Mobile App & Custom Software Development",
-    metaDescription:
-      "Android and iOS apps and web platforms built with React Native, Next.js, Node.js and Supabase. Custom software by FlyHi Social, Bhubaneswar.",
-    headline: ["Engineered for", "speed and scale."],
-    lede: "Full-stack web platforms and mobile apps, built to perform on the phones and networks your users actually have.",
-    statement: [
-      "Good software feels simple to use",
-      "because the hard engineering is done underneath.",
-    ],
-    overview: [
-      "We build web platforms, mobile apps and internal tools with a modern, proven stack that is typed end to end, tested, and designed to stay fast as users and data grow.",
-      "We keep an eye on the details that decide whether an app succeeds in India: small download sizes, offline-friendly screens, quick loading on 4G and budget Android phones, and admin panels your team can run without us.",
-    ],
-    groups: [
-      {
-        title: "Our engineering stack",
-        intro: "Tools we choose for the job, not for the trend.",
-        items: [
-          { name: "React Native", mark: "RN", body: "Android and iOS apps from one codebase, with native performance where it counts." },
-          { name: "Next.js", mark: "NX", body: "Fast, search-friendly websites and web apps, rendered on the server and cached at the edge." },
-          { name: "Node.js", mark: "JS", body: "APIs and background jobs that handle many users at once without slowing down." },
-          { name: "TypeScript", mark: "TS", body: "Typed code across the whole product, so bugs are caught before users see them." },
-          { name: "PostgreSQL", mark: "PG", body: "Reliable relational databases, designed with the right structure and indexes from the start." },
-          { name: "Supabase", mark: "SB", body: "Auth, database, storage and realtime in one, ideal for shipping products quickly." },
-          { name: "GraphQL", mark: "GQL", body: "Flexible APIs that give each screen exactly the data it needs." },
-          { name: "Kotlin & Jetpack Compose", mark: "KT", body: "Native Android apps and screens when an app needs the full power of the device." },
-          { name: "Rust", mark: "RS", body: "High-performance services and WebAssembly modules for the heaviest workloads." },
-          { name: "Docker", mark: "DK", body: "Containers that run the same on a laptop, a test server and in production." },
-          { name: "MapLibre", mark: "MAP", body: "Custom maps for tracking, delivery and location features, without per-view fees." },
-          { name: "Firebase", mark: "FB", body: "Push notifications, analytics and crash reports for mobile apps." },
-        ],
-      },
-    ],
-    steps: [
-      { name: "Scope", body: "Users, features and success measures agreed in plain language." },
-      { name: "Design", body: "Clickable screens you can test on your phone before we write code." },
-      { name: "Build in sprints", body: "Working software every fortnight, so you see progress and can change course." },
-      { name: "Launch & grow", body: "Store listings, monitoring and a roadmap for the next version." },
-    ],
-    featured: "openex",
-    faqs: [
-      { q: "Do you build both Android and iOS apps?", a: "Yes. We usually build both from one React Native codebase, and go fully native with Kotlin or Swift when an app needs it." },
-      { q: "Which technology will you use for our project?", a: "The one that fits. Most products use Next.js, Node.js and PostgreSQL or Supabase, with React Native for mobile. We explain the choice and avoid anything that locks you in." },
-      { q: "Will we own the source code?", a: "Yes. The code, designs and accounts are yours, and we document everything at handover." },
-      { q: "Can you take over an app someone else built?", a: "Yes. We review the code first, fix what's urgent, and then improve it step by step." },
-      { q: "Do you publish apps to the Play Store and App Store?", a: "Yes. We handle store listings, screenshots, review submission and updates after launch." },
-    ],
-    desk: "engineering desk",
-    ctaLine: "Have an app in mind?",
-  },
-  {
-    slug: "digital-marketing",
-    name: "Digital Marketing",
-    parent: "branding-digital-marketing",
-    scene: "growth",
-    seoTitle: "Digital Marketing Agency in Bhubaneswar",
-    metaDescription:
-      "Google Ads, Meta ads, SEO, GA4 analytics and marketing automation, with clear monthly reports. Digital marketing by FlyHi Social, Bhubaneswar.",
-    headline: ["Growth you", "can measure."],
-    lede: "Data-driven marketing that grows your visibility, brings qualified leads and shows exactly what every rupee returned.",
-    statement: [
-      "We don't guess what works.",
-      "We test, measure and put more budget behind what's proven.",
-    ],
-    overview: [
-      "Every campaign starts with tracking you can trust: what people clicked, what they did next and which ads led to real enquiries. Without that, marketing is just spending.",
-      "With it, we run search, social and content together. We cut what doesn't perform, double down on what does, and report every month in numbers your team understands.",
-    ],
-    groups: [
-      {
-        title: "Performance marketing ecosystems",
-        intro: "The channels and tools we run, measured together.",
-        items: [
-          { name: "Google Ads", mark: "G", body: "Search, YouTube and Performance Max campaigns aimed at people already looking for what you sell." },
-          { name: "Meta Ads", mark: "M", body: "Facebook and Instagram campaigns with lookalike audiences, lead forms and WhatsApp click-to-chat." },
-          { name: "GA4 Analytics", mark: "GA4", body: "Events, funnels and conversions set up properly, so every report reflects real behaviour." },
-          { name: "Organic SEO", icon: "search", body: "Technical fixes, local search, structured data and content that earns rankings over time." },
-          { name: "Programmatic", icon: "target", body: "Automated display and video buying that reaches the right audience across many sites." },
-          { name: "Marketing automation", icon: "flow", body: "Email and WhatsApp follow-ups and CRM workflows, so no lead goes cold." },
-        ],
-      },
-    ],
-    steps: [
-      { name: "Audit & tracking", body: "Check what's running, fix tracking and agree the numbers that matter." },
-      { name: "Plan", body: "Channels, audiences, budget split and the landing pages each campaign needs." },
-      { name: "Launch & test", body: "Run multiple creatives and audiences, and keep the winners." },
-      { name: "Report & scale", body: "A clear monthly report, then more budget where it's proven." },
-    ],
-    featured: "nature-cm-2026",
-    faqs: [
-      { q: "How much should we spend on ads each month?", a: "Enough to learn quickly what works, which depends on your market and goals. We start with a test budget, measure the cost per enquiry, and scale once the numbers are good." },
-      { q: "Do you run Google Ads and Instagram ads in Bhubaneswar?", a: "Yes. We run Google, Facebook and Instagram campaigns for businesses across Bhubaneswar and Odisha, including local targeting and WhatsApp lead campaigns." },
-      { q: "How long does SEO take to work?", a: "SEO builds over months rather than days. Technical and local fixes often help first; content and authority keep compounding after that." },
-      { q: "What will your monthly report show?", a: "Spend, leads, cost per lead, what changed and what we'll do next, in plain language with the numbers behind it." },
-    ],
-    desk: "growth desk",
-    ctaLine: "Ready to grow?",
-  },
-  {
     slug: "event-management",
     name: "Event Management",
     parent: "live-streaming-event-technology",
@@ -300,6 +138,7 @@ export const solutions: Solution[] = [
   },
   {
     slug: "marine-consultancy",
+    menu: false,
     name: "Marine Consultancy",
     parent: "cloud-erp-enterprise",
     scene: "marine",
@@ -348,3 +187,6 @@ export const solutions: Solution[] = [
 ];
 
 export const solutionsFor = (parentSlug: string) => solutions.filter((s) => s.parent === parentSlug);
+
+/** Solutions shown in the header menu. */
+export const menuSolutions = solutions.filter((x) => x.menu !== false);
