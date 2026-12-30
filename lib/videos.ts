@@ -22,6 +22,11 @@ export const CHANNEL_URL = "https://www.youtube.com/@flyhisocial";
 
 export const videos: Video[] = [
   {
+    title: "An Odissi dance evening streamed on software we built",
+    blurb: "Three cameras and one laptop, run live on FlyHi Live Studio with no outside streaming software.",
+    category: "Live streams", format: "vertical", date: "2026-12-29", duration: "PT22S", youtube: "8rYud_0L2gQ",
+  },
+  {
     title: "169 guests found their event photos with one selfie",
     blurb: "FaceFind's first event: guests scanned the QR, took a selfie and downloaded their own photos.",
     category: "Products", format: "vertical", date: "2026-11-03", duration: "PT31S", youtube: "M_iOzBn0YF4",
