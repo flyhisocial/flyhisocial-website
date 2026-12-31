@@ -57,7 +57,7 @@ export default function WorkGallery() {
                 <span className="absolute left-1/2 top-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-red/95 transition-transform duration-300 group-hover:scale-110">
                   <svg width="18" height="20" viewBox="0 0 18 20" aria-hidden="true"><path d="M2 1.5v17L17 10z" fill="#fff" /></svg>
                 </span>
-                <span className="absolute bottom-3 right-3 rounded-md bg-black/75 px-2 py-1 text-[12px] font-semibold tabular-nums">{clockOf(v.duration)}</span>
+                {v.duration && <span className="absolute bottom-3 right-3 rounded-md bg-black/75 px-2 py-1 text-[12px] font-semibold tabular-nums">{clockOf(v.duration)}</span>}
                 <span className="absolute left-3 top-3 rounded-full bg-black/70 px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.08em] text-[#e8e8e8]">{v.category}</span>
               </span>
               <span className="flex flex-col gap-1.5">

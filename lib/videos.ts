@@ -12,7 +12,7 @@ export type Video = {
   category: VideoCategory;
   format: "vertical" | "wide";
   date: string; // YYYY-MM-DD
-  duration: string; // ISO 8601, e.g. PT45S, PT7H28M35S
+  duration?: string; // ISO 8601, e.g. PT45S, PT7H28M35S. Leave out if not known.
   youtube?: string;
   file?: string;
   poster?: string;
@@ -21,6 +21,11 @@ export type Video = {
 export const CHANNEL_URL = "https://www.youtube.com/@flyhisocial";
 
 export const videos: Video[] = [
+  {
+    title: "16 events in 43 days, run from the table nobody looks at",
+    blurb: "Auditoriums, convention halls, a meeting room and a stadium. The cameras, switching and live stream all ran from this one desk.",
+    category: "Live streams", format: "vertical", date: "2026-12-31", youtube: "FKmW5vg9JWs",
+  },
   {
     title: "An Odissi dance evening streamed on software we built",
     blurb: "Three cameras and one laptop, run live on FlyHi Live Studio with no outside streaming software.",
