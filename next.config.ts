@@ -70,7 +70,7 @@ const nextConfig: NextConfig = {
   async rewrites() {
     return {
       beforeFiles: canaryRewrites,
-      afterFiles: [{ source: "/links", destination: "/links.html" }, { source: "/leads", destination: "/leads.html" }],
+      afterFiles: [{ source: "/links", destination: "/links.html" }, { source: "/leads", destination: "/leads.html" }, { source: "/applicants", destination: "/applicants.html" }],
       fallback: [],
     };
   },
@@ -82,6 +82,8 @@ const nextConfig: NextConfig = {
       // Private leads page: its card scanner runs the Tesseract text reader as WebAssembly.
       { source: "/vendor/tesseract/:path*", headers: [{ key: "Content-Security-Policy", value: csp.replace("script-src 'self' 'unsafe-inline'", "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'") }] },
       { source: "/leads", headers: [{ key: "Content-Security-Policy", value: csp.replace("script-src 'self' 'unsafe-inline'", "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'") }, { key: "X-Robots-Tag", value: "noindex, nofollow" }, { key: "Cache-Control", value: "no-store" }] },
+      // Private page for internship applications from /careers (same PIN as /leads).
+      { source: "/applicants", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }, { key: "Cache-Control", value: "no-store" }] },
     ];
   },
 };

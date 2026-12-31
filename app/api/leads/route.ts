@@ -6,6 +6,7 @@ import { NextResponse, type NextRequest } from "next/server";
 const SUPABASE_URL = "https://ctocstcndzasusicazzy.supabase.co";
 const SUPABASE_KEY = "sb_publishable_4DwFotfLWPPD7B38iOE91w_1FvH9K8t";
 const STATUSES = new Set(["new", "called", "customer", "not_interested"]);
+const JOB_STATUSES = new Set(["new", "called", "shortlisted", "hired", "not_now"]);
 const hits = new Map<string, number[]>();
 const clean = (v: unknown, max: number) => (typeof v === "string" ? v.replace(/[\u0000-\u001F\u007F]/g, " ").trim().slice(0, max) : "");
 const out = (status: number, body: unknown) => NextResponse.json(body, { status, headers: { "Cache-Control": "no-store" } });
@@ -50,6 +51,12 @@ export async function POST(req: NextRequest) {
     const name = clean(b.name, 80), contact = clean(b.contact, 120);
     if (name.length < 2 || contact.length < 5) return out(422, { error: "invalid" });
     res = await rpc("flyhi_leads_add", { p_pin: pin, p_name: name, p_contact: contact, p_company: clean(b.company, 100), p_note: clean(b.note, 500) });
+  } else if (b.action === "jobs_list") res = await rpc("flyhi_jobs_list", { p_pin: pin });
+  else if (b.action === "jobs_update") {
+    // Job applications from /careers, shown on /applicants with the same PIN.
+    const status = clean(b.status, 20);
+    if (!JOB_STATUSES.has(status) || !Number.isInteger(b.id)) return out(422, { error: "invalid" });
+    res = await rpc("flyhi_jobs_update", { p_pin: pin, p_id: b.id, p_status: status, p_remark: clean(b.remark, 500) });
   } else return out(400, { error: "invalid" });
 
   if (res.error) return out(res.error === "bad_pin" ? 401 : res.error === "locked" ? 423 : 502, { error: res.error });
